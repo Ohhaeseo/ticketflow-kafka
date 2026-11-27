@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TicketFlow | 공연 예매</title>
+  <link rel="stylesheet" href="booking.css">
+  <script type="module" src="booking.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#performances"><span class="brand-mark" aria-hidden="true">T</span>TicketFlow</a>
+      <nav aria-label="주 메뉴"><a href="#performances">공연</a><a href="#my-reservations">내 예약</a></nav>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div class="hero-copy">
+        <h1 id="page-title">공연 예매</h1>
+        <p>공연을 선택하고 예약 결과를 확인하세요.</p>
+      </div>
+      <div class="ticket-art" aria-hidden="true"><i></i><i></i></div>
+    </section>
+    <section class="toolbar" aria-label="테스트 설정">
+      <form id="user-form" method="get">
+        <label for="user">테스트 사용자</label>
+        <input id="user" name="user" type="number" min="1" max="1000" value="1" required>
+        <button class="button secondary" type="submit">전환</button>
+      </form>
+      <button id="refresh" class="button secondary" type="button">새로고침</button>
+    </section>
+    <p hidden id="notice" class="notice" role="status"></p>
+    <div class="content">
+      <section id="performances" aria-labelledby="performances-title">
+        <div class="section-heading">
+          <h2 id="performances-title">공연 목록</h2>
+        </div>
+        <details id="setup" class="setup">
+          <summary>테스트 공연 추가</summary>
+          <form id="event-form">
+            <label>공연 이름<input name="title" value="TicketFlow 테스트 공연" maxlength="200" required></label>
+            <label>좌석 수<input name="totalTickets" type="number" min="1" max="100000" value="1" required></label>
+            <button class="button primary" type="submit">공연 추가</button>
+            <p class="hint">지금부터 24시간 동안 예매할 수 있습니다.</p>
+          </form>
+        </details>
+        <div id="events" class="event-list" aria-live="polite"><p class="placeholder">공연을 불러오는 중입니다.</p></div>
+      </section>
+      <section id="my-reservations" aria-labelledby="reservations-title">
+        <div class="section-heading">
+          <h2 id="reservations-title">내 예약</h2>
+          <span id="current-user" class="user-chip"></span>
+        </div>
+        <div id="reservations" class="reservation-list" aria-live="polite"><p class="placeholder">예약을 불러오는 중입니다.</p></div>
+      </section>
+    </div>
+  </main>
+  <template id="event-template">
+    <article class="event-card">
+      <div class="event-copy">
+        <span class="sale-state"></span>
+        <h3></h3>
+        <p class="sale-period"></p>
+      </div>
+      <div class="event-action">
+        <p class="stock"></p>
+        <button class="button primary" type="button">예약하기</button>
+      </div>
+    </article>
+  </template>
+  <template id="reservation-template">
+    <article class="reservation-card">
+      <div class="reservation-title"><h3></h3><span class="reservation-state"></span></div>
+      <p class="reservation-meta"></p>
+      <p class="failure" hidden></p>
+    </article>
+  </template>
+</body>
+</html>

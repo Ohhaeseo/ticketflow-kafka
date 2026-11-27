@@ -438,11 +438,14 @@ cd backend
 | 확인 | 주소 |
 | --- | --- |
 | 헬스 체크 | http://localhost:8080/actuator/health |
+| 공연 예매 화면 (`local`) | http://localhost:8080/booking |
 | Swagger UI | http://localhost:8080/swagger-ui/index.html |
 | Grafana 대시보드 | http://localhost:3000 (`--profile monitoring`) |
 | 운영 지표 API | `GET /api/v1/admin/metrics` (헤더 `X-Test-User-Role: ADMIN`) |
 
 기동하면 Flyway가 스키마를 만들고, Kafka에 `reservation.requested.v1`과 `-dlt` 토픽(파티션 3)이 생성됩니다. Outbox Relay(100ms 폴링)와 Consumer(동시성 3)도 같은 프로세스에서 함께 뜹니다.
+
+예매 화면에서 **테스트 공연 추가**를 열어 좌석 1장짜리 공연을 등록할 수 있습니다. 탭 두 개에서 같은 공연을 열고 테스트 사용자 번호를 각각 1과 2로 설정한 뒤 예약해 보세요. 내 예약에서 접수 후 최종 결과를 확인할 수 있습니다. 앞선 예약으로 좌석이 소진되기 전에 두 요청이 접수되면 한 건은 예약 확정, 다른 한 건은 매진으로 처리됩니다.
 
 ### 4. 100장 공연 등록하기
 
